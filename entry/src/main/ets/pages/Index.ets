@@ -95,9 +95,11 @@ struct Index {
   }
 
   async fetchBingWallpapers() {
+    let httpRequest: http.HttpRequest | undefined = undefined;
     try {
       this.isLoading = true;
-      const response = await http.createHttp().request(
+      httpRequest = http.createHttp();
+      const response: http.HttpResponse = await httpRequest.request(
         'https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=10&mkt=zh-CN',
         { method: http.RequestMethod.GET }
       );
@@ -135,6 +137,7 @@ struct Index {
       this.wallpapers = this.getMockWallpapers();
     } finally {
       this.isLoading = false;
+      httpRequest?.destroy();
     }
   }
 
